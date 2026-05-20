@@ -1,0 +1,52 @@
+@model WebClin.ViewModels.EditarGerenteViewModel
+
+@{
+    ViewData["Title"] = "Editar Gerente";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Editar Gerente</h4>
+                <div class="text-muted small">Atualização de e-mail e permissões</div>
+            </div>
+
+            <div class="card-body">
+                <form asp-action="EditarGerente" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" autocomplete="email" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="RoleSelecionada" class="form-label"></label>
+                            <select asp-for="RoleSelecionada" class="form-select">
+                                <option value="">Selecione o setor...</option>
+                                <option value="Gerente Medico">Gerente Médico</option>
+                                <option value="Gerente Nutricionista">Gerente Nutricionista</option>
+                            </select>
+                            <span asp-validation-for="RoleSelecionada" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a asp-action="ListarGerentes" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

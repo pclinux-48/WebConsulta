@@ -1,0 +1,31 @@
+@{
+    if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout !=  null)
+    {
+        Layout = parentLayout.ToString();
+    }
+    else
+    {
+        Layout = "/Areas/Identity/Pages/_Layout.cshtml";
+    }
+}
+
+<div class="wc-manage-header mb-3">
+    <h1 class="mb-1">Gerenciar sua conta</h1>
+    <p class="text-muted mb-0">Atualize suas configurações de acesso e segurança.</p>
+</div>
+
+<div class="wc-manage-wrap">
+    <hr />
+    <div class="row g-3">
+        <div class="col-lg-3 col-md-4">
+            <partial name="_ManageNav" />
+        </div>
+        <div class="col-lg-9 col-md-8">
+            @RenderBody()
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}

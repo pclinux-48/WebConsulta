@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebClin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebClin.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+    @{
+        var isAuth = User.Identity != null && User.Identity.IsAuthenticated;
+        var isGerente = User.IsInRole("Gerente Geral") || User.IsInRole("Gerente Medico") || User.IsInRole("Gerente Nutricionista");
+        var isProfissional = User.IsInRole("Medico") || User.IsInRole("Nutricionista");
+    }
+
+    <div class="wc-shell @(isAuth ? "wc-shell-auth" : "wc-shell-guest")">
+        @if (isAuth)
+        {
+            <aside class="wc-sidebar" id="wcSidebar">
+                <a class="wc-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-heart-pulse-fill"></i>
+                    <span>WebClin</span>
+                </a>
+
+                <nav class="wc-nav">
+                    <a class="wc-nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-house-door"></i> Início
+                    </a>
+
+                    @if (isGerente || isProfissional)
+                    {
+                        <a class="wc-nav-link" asp-area="" asp-controller="TbPacientes" asp-action="Index">
+                            <i class="bi bi-people"></i> Pacientes
+                        </a>
+                    }
+
+                    @if (isGerente)
+                    {
+                        <a class="wc-nav-link" asp-area="" asp-controller="TbProfissionais" asp-action="Index">
+                            <i class="bi bi-person-badge"></i> Profissionais
+                        </a>
+
+                        <a class="wc-nav-link" asp-area="" asp-controller="Auditoria" asp-action="Index">
+                            <i class="bi bi-clipboard-data"></i> Auditoria
+                        </a>
+
+                        <a class="wc-nav-link" asp-area="" asp-controller="Admin" asp-action="Painel">
+                            <i class="bi bi-shield-lock"></i> Administração
+                        </a>
+                    }
+
+                    @if (isProfissional)
+                    {
+                        <a class="wc-nav-link" asp-area="" asp-controller="TbProfissionais" asp-action="EditarMeuPerfil">
+                            <i class="bi bi-person-gear"></i> Editar meus dados
+                        </a>
+                    }
+                </nav>
+            </aside>
+        }
+
+        <div class="wc-main">
+            <header class="wc-topbar">
+                <div class="d-flex align-items-center gap-2">
+                    @if (isAuth)
+                    {
+                        <button type="button" class="btn btn-outline-secondary d-lg-none" id="wcSidebarToggle" aria-label="Abrir menu">
+                            <i class="bi bi-list"></i>
+                        </button>
+                    }
+
+                    <a class="navbar-brand fw-bold d-flex align-items-center gap-2 m-0" asp-area="" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-heart-pulse text-primary"></i>
+                        <span>WebClin</span>
+                    </a>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 ms-auto wc-topbar-actions">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="wcThemeToggle" aria-label="Alternar tema">
+                        <i class="bi bi-moon-stars"></i>
+                        <span class="ms-1">Tema</span>
+                    </button>
+                    <partial name="_LoginPartial" />
+                </div>
+            </header>
+
+            <main role="main" class="wc-content">
+                @RenderBody()
+            </main>
+
+            <footer class="wc-footer">
+                &copy; 2026 - WebClin - <a asp-area="" asp-controller="Home" asp-action="Privacy">Política de Privacidade</a>
+            </footer>
+        </div>
+    </div>
+    
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        (function () {
+            var html = document.documentElement;
+            var savedTheme = localStorage.getItem("wc-theme");
+            if (savedTheme === "dark" || savedTheme === "light") {
+                html.setAttribute("data-theme", savedTheme);
+            } else {
+                html.setAttribute("data-theme", "light");
+            }
+
+            var toggleBtn = document.getElementById("wcThemeToggle");
+            if (toggleBtn) {
+                toggleBtn.addEventListener("click", function () {
+                    var current = html.getAttribute("data-theme") === "dark" ? "dark" : "light";
+                    var next = current === "dark" ? "light" : "dark";
+                    html.setAttribute("data-theme", next);
+                    localStorage.setItem("wc-theme", next);
+                });
+            }
+
+            var sidebarToggle = document.getElementById("wcSidebarToggle");
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener("click", function () {
+                    document.body.classList.toggle("wc-sidebar-open");
+                });
+            }
+        })();
+    </script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

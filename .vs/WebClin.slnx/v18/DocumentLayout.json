@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Mirian\\source\\repos\\WebClin\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C032CA01-7662-7235-31F5-2B0D0FFB391F}|WebClin\\WebClin.csproj|c:\\users\\mirian\\source\\repos\\webclin\\webclin\\controllers\\tbprofissionaiscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C032CA01-7662-7235-31F5-2B0D0FFB391F}|WebClin\\WebClin.csproj|solutionrelative:webclin\\controllers\\tbprofissionaiscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C032CA01-7662-7235-31F5-2B0D0FFB391F}|WebClin\\WebClin.csproj|c:\\users\\mirian\\source\\repos\\webclin\\webclin\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C032CA01-7662-7235-31F5-2B0D0FFB391F}|WebClin\\WebClin.csproj|solutionrelative:webclin\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C032CA01-7662-7235-31F5-2B0D0FFB391F}|WebClin\\WebClin.csproj|c:\\users\\mirian\\source\\repos\\webclin\\webclin\\controllers\\tbpacientescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C032CA01-7662-7235-31F5-2B0D0FFB391F}|WebClin\\WebClin.csproj|solutionrelative:webclin\\controllers\\tbpacientescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 417,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TbProfissionaisController.cs",
+              "DocumentMoniker": "C:\\Users\\Mirian\\source\\repos\\WebClin\\WebClin\\Controllers\\TbProfissionaisController.cs",
+              "RelativeDocumentMoniker": "WebClin\\Controllers\\TbProfissionaisController.cs",
+              "ToolTip": "C:\\Users\\Mirian\\source\\repos\\WebClin\\WebClin\\Controllers\\TbProfissionaisController.cs",
+              "RelativeToolTip": "WebClin\\Controllers\\TbProfissionaisController.cs",
+              "ViewState": "AgIAACwBAAAAAAAAAAAkwJEAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-04T15:09:46.473Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Mirian\\source\\repos\\WebClin\\WebClin\\Program.cs",
+              "RelativeDocumentMoniker": "WebClin\\Program.cs",
+              "ToolTip": "C:\\Users\\Mirian\\source\\repos\\WebClin\\WebClin\\Program.cs",
+              "RelativeToolTip": "WebClin\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEEAAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-04T14:30:07.631Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "TbPacientesController.cs",
+              "DocumentMoniker": "C:\\Users\\Mirian\\source\\repos\\WebClin\\WebClin\\Controllers\\TbPacientesController.cs",
+              "RelativeDocumentMoniker": "WebClin\\Controllers\\TbPacientesController.cs",
+              "ToolTip": "C:\\Users\\Mirian\\source\\repos\\WebClin\\WebClin\\Controllers\\TbPacientesController.cs",
+              "RelativeToolTip": "WebClin\\Controllers\\TbPacientesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-04T14:23:49.849Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

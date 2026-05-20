@@ -1,0 +1,110 @@
+@model WebClin.Models.TbPaciente
+
+@{
+    ViewData["Title"] = "Detalhes do Paciente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var etniaDescricao = Model.Etnia switch
+    {
+        1 => "Branco",
+        2 => "Preto",
+        3 => "Pardo",
+        4 => "Indígena",
+        5 => "Amarelo",
+        _ => "Não informado"
+    };
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <div>
+                <h3 class="mb-0">@Model.Nome</h3>
+                <div class="text-muted small">CPF: @Model.Cpf</div>
+            </div>
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.IdPaciente" class="btn btn-outline-primary">Editar</a>
+                <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <div class="text-muted small">RG</div>
+                        <div class="fw-semibold">@Model.Rg</div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="text-muted small">Nascimento</div>
+                        <div class="fw-semibold">@Model.DataNascimento</div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="text-muted small">Sexo</div>
+                        <div class="fw-semibold">@Model.Sexo</div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="text-muted small">Etnia</div>
+                        <div class="fw-semibold">@etniaDescricao</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">Responsável</div>
+                        <div class="fw-semibold">@Model.NomeResponsavel</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">Profissional que cadastrou</div>
+                        <div class="fw-semibold">@ViewData["ProfissionalCriador"]</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">Profissão</div>
+                        <div class="fw-semibold">@Model.Profissao</div>
+                    </div>
+
+                    <div class="col-12">
+                        <hr class="my-2" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">Endereço</div>
+                        <div class="fw-semibold">@Model.Endereco</div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="text-muted small">Bairro</div>
+                        <div class="fw-semibold">@Model.Bairro</div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="text-muted small">Cidade</div>
+                        <div class="fw-semibold">@Model.IdCidadeNavigation?.Nome</div>
+                    </div>
+
+                    <div class="col-12">
+                        <hr class="my-2" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="text-muted small">Telefone Residencial</div>
+                        <div class="fw-semibold">@Model.TelResidencial</div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="text-muted small">Telefone Comercial</div>
+                        <div class="fw-semibold">@Model.TelComercial</div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="text-muted small">Celular</div>
+                        <div class="fw-semibold">@Model.TelCelular</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

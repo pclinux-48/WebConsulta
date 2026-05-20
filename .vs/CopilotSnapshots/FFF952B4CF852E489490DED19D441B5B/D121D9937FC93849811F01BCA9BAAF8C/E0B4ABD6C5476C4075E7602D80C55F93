@@ -1,0 +1,149 @@
+﻿@model WebClin.Models.TbProfissional
+
+@{
+    ViewData["Title"] = "Editar Meus Dados";
+}
+
+<h1>Atualizar Meus Dados</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <input type="hidden" asp-for="IdProfissional" />
+            <input type="hidden" asp-for="IdUser" />
+            <input type="hidden" asp-for="IdContrato" />
+            <input type="hidden" asp-for="IdTipoProfissional" />
+            <input type="hidden" asp-for="IdTipoAcesso" />
+
+            <h5 class="mt-4">Informações Pessoais</h5>
+            <div class="form-group mb-3">
+                <label asp-for="Nome" class="control-label">Nome Completo</label>
+                <input asp-for="Nome" class="form-control" required />
+                <span asp-validation-for="Nome" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Cpf" class="control-label">CPF (Apenas visualização)</label>
+                    <input asp-for="Cpf" class="form-control" readonly style="background-color: #e9ecef;" />
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="CrmCrn" class="control-label">CRM ou CRN</label>
+                    <input asp-for="CrmCrn" class="form-control" required />
+                    <span asp-validation-for="CrmCrn" class="text-danger"></span>
+                </div>
+            </div>
+
+            <h5 class="mt-4">Endereço de Atendimento</h5>
+            <div class="row">
+                <div class="col-md-4 form-group mb-3">
+                    <label asp-for="Cep" class="control-label">CEP</label>
+                    <input asp-for="Cep" class="form-control" required />
+                    <span asp-validation-for="Cep" class="text-danger"></span>
+                </div>
+                <div class="col-md-8 form-group mb-3">
+                    <label asp-for="Logradouro" class="control-label">Rua/Avenida</label>
+                    <input asp-for="Logradouro" class="form-control" required />
+                    <span asp-validation-for="Logradouro" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 form-group mb-3">
+                    <label asp-for="Numero" class="control-label">Número</label>
+                    <input asp-for="Numero" class="form-control" required />
+                    <span asp-validation-for="Numero" class="text-danger"></span>
+                </div>
+                <div class="col-md-8 form-group mb-3">
+                    <label asp-for="Bairro" class="control-label">Bairro</label>
+                    <input asp-for="Bairro" class="form-control" required />
+                    <span asp-validation-for="Bairro" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label class="control-label">Estado</label>
+                    <select id="ddlEstado" name="estadoSelecionado" class="form-select" asp-items="ViewBag.IdEstado" required>
+                        <option value="">Selecione um Estado...</option>
+                    </select>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="IdCidade" class="control-label">Cidade</label>
+                    <select asp-for="IdCidade" id="ddlCidade" class="form-select" asp-items="ViewBag.IdCidade" required>
+                        <option value="">Selecione primeiro o Estado</option>
+                    </select>
+                    <span asp-validation-for="IdCidade" class="text-danger"></span>
+                </div>
+            </div>
+
+            <h5 class="mt-4">Contato e Detalhes</h5>
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Telefone1" class="control-label">Telefone Principal (com DDD)</label>
+                    <input asp-for="Telefone1" class="form-control" required placeholder="(11) 99999-9999" />
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Telefone2" class="control-label">Telefone Secundário (Opcional)</label>
+                    <input asp-for="Telefone2" class="form-control" />
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Especialidade" class="control-label">Especialidade</label>
+                    <input asp-for="Especialidade" class="form-control" required />
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Salario" class="control-label">Salário / Remuneração Base</label>
+                    <input asp-for="Salario" class="form-control" type="number" step="0.01" />
+                </div>
+            </div>
+
+            <div class="form-group mt-4">
+                <button type="submit" class="btn btn-primary btn-lg w-100">Salvar Alterações</button>
+            </div>
+            <div class="mt-2 text-center pb-5">
+                <a asp-action="Details" asp-route-id="@Model.IdProfissional" class="btn btn-secondary w-100">Cancelar e Voltar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+        // Quando o select de Estado mudar de valor...
+        $("#ddlEstado").change(function () {
+        var id = $(this).val();
+        var ddl = $("#ddlCidade");
+                
+        ddl.empty(); // Limpa as cidades antigas
+
+        if (id !== "") {
+        ddl.append('<option value="">Buscando cidades...</option>');
+
+        // Chama o método "GetCidades" no TbProfissionaisController
+        $.getJSON('@Url.Action("GetCidades", "TbProfissionais")', { estadoId: id }, function (data) {
+                        
+        ddl.empty();
+        ddl.append('<option value="">Selecione a Cidade...</option>');
+                        
+        // Preenche a lista com as novas cidades
+        $.each(data, function (i, item) {
+        ddl.append('<option value="' + item.idCidade + '">' + item.nome + '</option>');
+        });
+        });
+        } else {
+        ddl.append('<option value="">Selecione primeiro o Estado</option>');
+        }
+        });
+        });
+    </script>
+}

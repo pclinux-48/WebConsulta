@@ -1,0 +1,48 @@
+@model WebClin.Models.TbPaciente
+
+@{
+    ViewData["Title"] = "Excluir Paciente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <h3 class="mb-3">Confirmar exclusão</h3>
+
+        <div class="alert alert-warning">
+            Esta ação remove o paciente e seus vínculos. Confirma a exclusão?
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="text-muted small">Nome</div>
+                        <div class="fw-semibold">@Model.Nome</div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="text-muted small">CPF</div>
+                        <div class="fw-semibold">@Model.Cpf</div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="text-muted small">Nascimento</div>
+                        <div class="fw-semibold">@Model.DataNascimento</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">Cidade</div>
+                        <div class="fw-semibold">@Model.IdCidadeNavigation?.Nome</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <form asp-action="Delete" class="mt-3 d-flex justify-content-end gap-2">
+            <input type="hidden" asp-for="IdPaciente" />
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-danger">Excluir</button>
+        </form>
+    </div>
+</div>

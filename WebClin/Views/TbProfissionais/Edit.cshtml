@@ -1,0 +1,169 @@
+@model WebClin.Models.TbProfissional
+
+@{
+    ViewData["Title"] = "Editar Meus Dados";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Atualizar Meus Dados</h4>
+            </div>
+
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <input asp-for="IdProfissional" type="hidden" />
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="fw-semibold">Dados do Profissional</div>
+                            <hr class="mt-2 mb-0" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Nome" class="form-label"></label>
+                            <input asp-for="Nome" class="form-control" autocomplete="name" />
+                            <span asp-validation-for="Nome" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="Cpf" class="form-label"></label>
+                            @if (User.IsInRole("Gerente Geral") || User.IsInRole("Gerente Medico") || User.IsInRole("Gerente Nutricionista"))
+                            {
+                                <input asp-for="Cpf" class="form-control" autocomplete="off" />
+                            }
+                            else
+                            {
+                                <input asp-for="Cpf" class="form-control" autocomplete="off" readonly />
+                                <small class="text-muted">O CPF só pode ser alterado por gerentes.</small>
+                            }
+                            <span asp-validation-for="Cpf" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="CrmCrn" class="form-label">CRM/CRN</label>
+                            <input asp-for="CrmCrn" class="form-control" autocomplete="off" />
+                            <span asp-validation-for="CrmCrn" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Especialidade" class="form-label"></label>
+                            <input asp-for="Especialidade" class="form-control" autocomplete="off" />
+                            <span asp-validation-for="Especialidade" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="Salario" class="form-label"></label>
+                            <input asp-for="Salario" class="form-control" inputmode="decimal" />
+                            <span asp-validation-for="Salario" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-12 mt-3">
+                            <div class="fw-semibold">Contato</div>
+                            <hr class="mt-2 mb-0" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Telefone1" class="form-label"></label>
+                            <input asp-for="Telefone1" class="form-control" placeholder="(DDD) Número" autocomplete="tel" />
+                            <span asp-validation-for="Telefone1" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Telefone2" class="form-label"></label>
+                            <input asp-for="Telefone2" class="form-control" placeholder="(DDD) Número" autocomplete="tel" />
+                            <span asp-validation-for="Telefone2" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-12 mt-3">
+                            <div class="fw-semibold">Endereço</div>
+                            <hr class="mt-2 mb-0" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="Cep" class="form-label"></label>
+                            <input asp-for="Cep" class="form-control" autocomplete="postal-code" />
+                            <span asp-validation-for="Cep" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Logradouro" class="form-label"></label>
+                            <input asp-for="Logradouro" class="form-control" autocomplete="street-address" />
+                            <span asp-validation-for="Logradouro" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="Numero" class="form-label"></label>
+                            <input asp-for="Numero" class="form-control" autocomplete="off" />
+                            <span asp-validation-for="Numero" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Bairro" class="form-label"></label>
+                            <input asp-for="Bairro" class="form-control" autocomplete="address-level3" />
+                            <span asp-validation-for="Bairro" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Estado</label>
+                            <select id="estadoDropdown" name="estadoSelecionado" class="form-select" asp-items='@((SelectList)ViewData["IdEstado"]!)'>
+                                <option value="">-- Selecione --</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="IdCidade" class="form-label">Cidade</label>
+                            <select id="cidadeDropdown" name="IdCidade" class="form-select">
+                                @if (ViewData["IdCidade"] is SelectList cidades) {
+                                    foreach (var item in cidades) {
+                                        if (item.Value == Model.IdCidade?.ToString())
+                                        {
+                                            <option value="@item.Value" selected>@item.Text</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Value">@item.Text</option>
+                                        }
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="IdCidade" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a asp-action="Details" asp-route-id="@Model.IdProfissional" class="btn btn-outline-secondary">
+                            Voltar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save2"></i> Salvar Alterações
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('estadoDropdown').addEventListener('change', function () {
+            var estadoId = this.value;
+            fetch('/TbProfissionais/GetCidades?estadoId=' + estadoId)
+                .then(response => response.json())
+                .then(data => {
+                    var cidadeDropdown = document.getElementById('cidadeDropdown');
+                    cidadeDropdown.innerHTML = '';
+                    data.forEach(function (c) {
+                        var opt = document.createElement('option');
+                        opt.value = c.idCidade;
+                        opt.text = c.nome;
+                        cidadeDropdown.appendChild(opt);
+                    });
+                });
+        });
+    </script>
+}

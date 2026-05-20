@@ -1,0 +1,226 @@
+﻿{
+   "CodeGenerationMode": 6,
+   "ContextClassName": "db_IFContext",
+   "ContextNamespace": null,
+   "FilterSchemas": false,
+   "IncludeConnectionString": false,
+   "IrregularWords": null,
+   "MinimumProductVersion": "2.6.1382",
+   "ModelNamespace": null,
+   "OutputContextPath": null,
+   "OutputPath": "Models",
+   "PluralRules": null,
+   "PreserveCasingWithRegex": true,
+   "ProjectRootNamespace": "WebClin",
+   "Schemas": null,
+   "SelectedHandlebarsLanguage": 2,
+   "SelectedToBeGenerated": 0,
+   "SingularRules": null,
+   "T4TemplatePath": null,
+   "Tables": [
+      {
+         "Name": "[dbo].[AspNetRoleClaims]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[AspNetRoles]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[AspNetUserClaims]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[AspNetUserLogins]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[AspNetUserRoles]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[AspNetUsers]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[AspNetUserTokens]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbAlimento]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbAntropometria]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbCategoriaMedicamento]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbCidade]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbContrato]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbEscalaBristol]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbEscalaBristol_Paciente_Consulta]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbEstado]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbExame]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbExame_X_Pacientes]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbExameFisico]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbGrupoPatologico]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbGrupoPatologico_X_Patologia]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbGruposReceitasDespesas]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbHistoriaPatologica]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbHistoricoAlimentarNutricional]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbHistoricoDoencaAtual]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbHistoricoSocialAlimentar]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbHoraPaciente_Profissional]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbLancarReceitasDespesas]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbMedicamento]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbMedico_Paciente]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbPaciente]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbPais]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbPatologia]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbPergunta]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbPlano]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbProfissional]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbRastreamentoMetabolico]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbRastreamentoResposta]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbReceitaAlimentarPadrao]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbReceitaAlimentarPadrao_X_Alimento]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbReceitaMedicaPadrao]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbSubstancia]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbSuplemento]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbTipoAcesso]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tbTipoProfissional]",
+         "ObjectType": 0
+      }
+   ],
+   "UiHint": null,
+   "UncountableWords": null,
+   "UseAsyncStoredProcedureCalls": true,
+   "UseBoolPropertiesWithoutDefaultSql": false,
+   "UseDatabaseNames": false,
+   "UseDatabaseNamesForRoutines": true,
+   "UseDateOnlyTimeOnly": true,
+   "UseDbContextSplitting": false,
+   "UseDecimalDataAnnotationForSprocResult": true,
+   "UseFluentApiOnly": false,
+   "UseHandleBars": false,
+   "UseHierarchyId": false,
+   "UseInflector": false,
+   "UseInternalAccessModifiersForSprocsAndFunctions": false,
+   "UseLegacyPluralizer": false,
+   "UseManyToManyEntity": false,
+   "UseNoDefaultConstructor": false,
+   "UseNoNavigations": false,
+   "UseNoObjectFilter": false,
+   "UseNodaTime": false,
+   "UseNullableReferences": false,
+   "UsePrefixNavigationNaming": false,
+   "UseSchemaFolders": false,
+   "UseSchemaNamespaces": false,
+   "UseSpatial": false,
+   "UseT4": false,
+   "UseT4Split": false,
+   "UseTypedTvpParameters": true
+}

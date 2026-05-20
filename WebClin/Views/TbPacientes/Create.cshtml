@@ -1,0 +1,155 @@
+@model WebClin.Models.TbPaciente
+
+@{
+    ViewData["Title"] = "Cadastro de Paciente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Cadastro de Paciente</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Nome" class="form-label"></label>
+                            <input asp-for="Nome" class="form-control" />
+                            <span asp-validation-for="Nome" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="Cpf" class="form-label"></label>
+                            <input asp-for="Cpf" class="form-control" />
+                            <span asp-validation-for="Cpf" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="Rg" class="form-label"></label>
+                            <input asp-for="Rg" class="form-control" />
+                            <span asp-validation-for="Rg" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="DataNascimento" class="form-label"></label>
+                            <input asp-for="DataNascimento" class="form-control" />
+                            <span asp-validation-for="DataNascimento" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="Sexo" class="form-label"></label>
+                            <select asp-for="Sexo" class="form-select">
+                                <option value="">-- Selecione --</option>
+                                <option value="M">Masculino</option>
+                                <option value="F">Feminino</option>
+                            </select>
+                            <span asp-validation-for="Sexo" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="Etnia" class="form-label"></label>
+                            <select asp-for="Etnia" class="form-select" asp-items="ViewBag.Etnias">
+                                <option value="">-- Selecione --</option>
+                            </select>
+                            <span asp-validation-for="Etnia" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="Profissao" class="form-label"></label>
+                            <input asp-for="Profissao" class="form-control" />
+                            <span asp-validation-for="Profissao" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="NomeResponsavel" class="form-label"></label>
+                            <input asp-for="NomeResponsavel" class="form-control" />
+                            <span asp-validation-for="NomeResponsavel" class="text-danger"></span>
+                        </div>
+
+                        @if (ViewData["ProfissionalAtribuidoId"] != null)
+                        {
+                            <div class="col-md-6">
+                                <label class="form-label">Profissional responsável</label>
+                                <select name="profissionalAtribuidoId" class="form-select" asp-items="ViewBag.ProfissionalAtribuidoId">
+                                    <option value="">-- Selecione --</option>
+                                </select>
+                                @Html.ValidationMessage("ProfissionalAtribuidoId", null, new { @class = "text-danger" })
+                            </div>
+                        }
+
+                        <div class="col-12">
+                            <hr class="my-2" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Endereco" class="form-label"></label>
+                            <input asp-for="Endereco" class="form-control" />
+                            <span asp-validation-for="Endereco" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="Bairro" class="form-label"></label>
+                            <input asp-for="Bairro" class="form-control" />
+                            <span asp-validation-for="Bairro" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Cidade</label>
+                            <select asp-for="IdCidade" class="form-select" asp-items="ViewBag.IdCidade"></select>
+                            <span asp-validation-for="IdCidade" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <hr class="my-2" />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="TelResidencial" class="form-label"></label>
+                            <input asp-for="TelResidencial" class="form-control" />
+                            <span asp-validation-for="TelResidencial" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="TelComercial" class="form-label"></label>
+                            <input asp-for="TelComercial" class="form-control" />
+                            <span asp-validation-for="TelComercial" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="TelCelular" class="form-label"></label>
+                            <input asp-for="TelCelular" class="form-control" />
+                            <span asp-validation-for="TelCelular" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-check mt-4">
+                                <input class="form-check-input" asp-for="FlgAtleta" />
+                                <label class="form-check-label" asp-for="FlgAtleta"></label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-check mt-4">
+                                <input class="form-check-input" asp-for="FlgGestante" />
+                                <label class="form-check-label" asp-for="FlgGestante"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

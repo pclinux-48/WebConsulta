@@ -1,0 +1,87 @@
+@model IEnumerable<WebClin.Models.TbProfissional>
+
+@{
+    ViewData["Title"] = "Profissionais";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var subtitulo =
+        User.IsInRole("Gerente Medico") ? "Listagem de médicos" :
+        User.IsInRole("Gerente Nutricionista") ? "Listagem de nutricionistas" :
+        "Listagem de profissionais";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+        <h3 class="mb-0">Profissionais</h3>
+        <div class="text-muted small">@subtitulo</div>
+    </div>
+    <a asp-controller="Admin" asp-action="Painel" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Voltar
+    </a>
+</div>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Sucesso"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["Erro"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Erro"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Nome</th>
+                    <th>Tipo</th>
+                    <th>CPF</th>
+                    <th>CRM/CRN</th>
+                    <th>Especialidade</th>
+                    <th>Cidade</th>
+                    <th>Telefone</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var tipo = item.IdTipoProfissional == 1 ? "Médico" : item.IdTipoProfissional == 2 ? "Nutricionista" : "Profissional";
+                    var tel1 = string.IsNullOrWhiteSpace(item.Telefone1) ? "" : (string.IsNullOrWhiteSpace(item.Ddd1) ? item.Telefone1 : $"({item.Ddd1}) {item.Telefone1}");
+                    <tr>
+                        <td class="fw-semibold">@item.Nome</td>
+                        <td>
+                            <span class="badge text-bg-secondary">@tipo</span>
+                        </td>
+                        <td>@item.Cpf</td>
+                        <td>@item.CrmCrn</td>
+                        <td>@item.Especialidade</td>
+                        <td>@item.Cidade/@item.Estado</td>
+                        <td>@tel1</td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@item.IdProfissional" class="btn btn-sm btn-outline-secondary">Detalhes</a>
+                            <a asp-action="Edit" asp-route-id="@item.IdProfissional" class="btn btn-sm btn-outline-primary">Editar</a>
+                            <a asp-action="Delete" asp-route-id="@item.IdProfissional" class="btn btn-sm btn-outline-danger">Excluir</a>
+                            <form asp-action="RedefinirSenhaProfissional" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.IdProfissional" />
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-warning"
+                                        onclick="return confirm('Deseja redefinir a senha deste profissional?');">
+                                    Redefinir Senha
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

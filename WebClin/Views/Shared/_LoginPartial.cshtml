@@ -1,0 +1,33 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<ul class="d-flex flex-row align-items-center gap-2 mb-0 ps-0 list-unstyled wc-login-actions">
+@if (SignInManager.IsSignedIn(User))
+{
+    <li>
+        <a class="nav-link text-body" asp-area="Identity" asp-page="/Account/Manage/Index" title="Gerenciar conta">
+            Olá, @User.Identity?.Name
+        </a>
+    </li>
+    <li>
+        <a class="btn btn-outline-warning btn-sm" asp-area="Identity" asp-page="/Account/Manage/ChangePassword" title="Trocar senha">
+            Trocar senha
+        </a>
+    </li>
+    <li>
+        <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+            <button type="submit" class="btn btn-outline-secondary btn-sm">Sair</button>
+        </form>
+    </li>
+}
+else
+{
+    <li>
+        <a class="btn btn-outline-primary btn-sm" asp-area="Identity" asp-page="/Account/Register">Registrar</a>
+    </li>
+    <li>
+        <a class="btn btn-primary btn-sm" asp-area="Identity" asp-page="/Account/Login">Entrar</a>
+    </li>
+}
+</ul>

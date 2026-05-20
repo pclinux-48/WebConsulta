@@ -1,0 +1,87 @@
+﻿@model WebClin.Models.TbProfissional
+
+@{
+    ViewData["Title"] = "Editar Meus Dados";
+}
+
+<h1>Atualizar Meus Dados</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit">
+            <div class="form-horizontal">
+                <hr />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <input asp-for="IdProfissional" type="hidden" />
+
+                <div class="form-group">
+                    <label asp-for="Nome" class="control-label"></label>
+                    <input asp-for="Nome" class="form-control" />
+                    <span asp-validation-for="Nome" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Cpf" class="control-label"></label>
+                    <input asp-for="Cpf" class="form-control" />
+                    <span asp-validation-for="Cpf" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Estado" class="control-label">Estado</label>
+                    <select asp-for="Estado" id="estadoDropdown" class="form-control" asp-items='@((SelectList)ViewData["IdEstado"])'>
+                        <option value="">-- Selecione --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="IdCidade" class="control-label">Cidade</label>
+                    <select id="cidadeDropdown" name="IdCidade" class="form-control">
+                        @if (ViewData["IdCidade"] is SelectList cidades) {
+                            foreach (var item in cidades) {
+                                <option value="@item.Value" @(item.Value == Model.IdCidade?.ToString() ? "selected" : "")>@item.Text</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Telefone1" class="control-label"></label>
+                    <input asp-for="Telefone1" class="form-control" />
+                    <span asp-validation-for="Telefone1" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Telefone2" class="control-label"></label>
+                    <input asp-for="Telefone2" class="form-control" />
+                    <span asp-validation-for="Telefone2" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Salvar Alterações" class="btn btn-primary" />
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('estadoDropdown').addEventListener('change', function () {
+            var estadoId = this.value;
+            fetch('/TbProfissionais/GetCidades?estadoId=' + estadoId)
+                .then(response => response.json())
+                .then(data => {
+                    var cidadeDropdown = document.getElementById('cidadeDropdown');
+                    cidadeDropdown.innerHTML = '';
+                    data.forEach(function (c) {
+                        var opt = document.createElement('option');
+                        opt.value = c.idCidade;
+                        opt.text = c.nome;
+                        cidadeDropdown.appendChild(opt);
+                    });
+                });
+        });
+    </script>
+}

@@ -1,0 +1,123 @@
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="wc-hero p-4 p-md-5 mb-4 rounded-4">
+    <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+            <h1 class="display-6 mb-2">WebClin</h1>
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <p class="lead mb-0">Bem-vindo(a) de volta. Selecione um atalho para continuar.</p>
+            }
+            else
+            {
+                <p class="lead mb-0">Acesse sua conta para gerenciar pacientes, profissionais e equipe.</p>
+            }
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                @if (User.IsInRole("Gerente Geral") || User.IsInRole("Gerente Medico") || User.IsInRole("Gerente Nutricionista") || User.IsInRole("Medico") || User.IsInRole("Nutricionista"))
+                {
+                    <a asp-controller="TbPacientes" asp-action="Index" class="btn btn-primary btn-lg">
+                        <i class="bi bi-people"></i> Pacientes
+                    </a>
+                }
+            }
+            else
+            {
+                <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right"></i> Entrar
+                </a>
+            }
+        </div>
+    </div>
+</div>
+
+@if (User.Identity != null && User.Identity.IsAuthenticated)
+{
+    <div class="row g-3">
+        @if (User.IsInRole("Gerente Geral") || User.IsInRole("Gerente Medico") || User.IsInRole("Gerente Nutricionista") || User.IsInRole("Medico") || User.IsInRole("Nutricionista"))
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card wc-card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start justify-content-between">
+                            <div>
+                                <div class="text-muted small">Cadastros</div>
+                                <h5 class="card-title mb-1">Pacientes</h5>
+                                <p class="card-text text-muted mb-3">Listar, cadastrar e gerenciar pacientes.</p>
+                            </div>
+                            <div class="wc-icon bg-primary-subtle text-primary">
+                                <i class="bi bi-people"></i>
+                            </div>
+                        </div>
+                        <a asp-controller="TbPacientes" asp-action="Index" class="btn btn-outline-primary">Acessar</a>
+                        <a asp-controller="TbPacientes" asp-action="Create" class="btn btn-primary">Novo</a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (User.IsInRole("Medico") || User.IsInRole("Nutricionista"))
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card wc-card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start justify-content-between">
+                            <div>
+                                <div class="text-muted small">Conta</div>
+                                <h5 class="card-title mb-1">Meu Perfil</h5>
+                                <p class="card-text text-muted mb-3">Atualize seus dados e informações profissionais.</p>
+                            </div>
+                            <div class="wc-icon bg-success-subtle text-success">
+                                <i class="bi bi-person-gear"></i>
+                            </div>
+                        </div>
+                        <a asp-controller="TbProfissionais" asp-action="EditarMeuPerfil" class="btn btn-outline-success">Editar</a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (User.IsInRole("Gerente Geral") || User.IsInRole("Gerente Medico") || User.IsInRole("Gerente Nutricionista"))
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card wc-card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start justify-content-between">
+                            <div>
+                                <div class="text-muted small">Gestão</div>
+                                <h5 class="card-title mb-1">Profissionais</h5>
+                                <p class="card-text text-muted mb-3">Gerencie a listagem de profissionais cadastrados.</p>
+                            </div>
+                            <div class="wc-icon bg-secondary-subtle text-secondary">
+                                <i class="bi bi-person-badge"></i>
+                            </div>
+                        </div>
+                        <a asp-controller="TbProfissionais" asp-action="Index" class="btn btn-outline-secondary">Acessar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card wc-card h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start justify-content-between">
+                            <div>
+                                <div class="text-muted small">Admin</div>
+                                <h5 class="card-title mb-1">Equipe de Gerentes</h5>
+                                <p class="card-text text-muted mb-3">Criar e editar acessos de gerentes.</p>
+                            </div>
+                            <div class="wc-icon bg-danger-subtle text-danger">
+                                <i class="bi bi-shield-lock"></i>
+                            </div>
+                        </div>
+                        <a asp-controller="Admin" asp-action="Painel" class="btn btn-outline-danger">Abrir Painel</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

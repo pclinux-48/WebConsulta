@@ -1,0 +1,351 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using WebClin.Models;
+
+namespace WebClin.Controllers
+{
+    [Authorize] // Exige que o usuário esteja logado para acessar qualquer coisa aqui
+    public class TbProfissionaisController : Controller
+    {
+        private readonly db_IFContext _context;
+
+        public TbProfissionaisController(db_IFContext context)
+        {
+            _context = context;
+        }
+
+        // ==========================================================
+        // AJAX: BUSCA DE CIDADES
+        // ==========================================================
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult GetCidades(int estadoId)
+        {
+            var cidades = _context.TbCidade
+                .Where(c => c.IdEstado == estadoId)
+                .Select(c => new { idCidade = c.IdCidade, nome = c.Nome })
+                .ToList();
+
+            return Json(cidades);
+        }
+
+        // ==========================================================
+        // LISTAGEM (INDEX) - APENAS GERENTES
+        // ==========================================================
+        [Authorize(Roles = "Gerente Medico, Gerente Nutricionista, Gerente Geral")]
+        public async Task<IActionResult> Index()
+        {
+            var query = _context.TbProfissional
+                .Include(t => t.IdCidadeNavigation)
+                .Include(t => t.IdContratoNavigation)
+                .Include(t => t.IdTipoAcessoNavigation)
+                .AsQueryable();
+
+            if (User.IsInRole("Gerente Medico"))
+            {
+                query = query.Where(p => p.IdTipoProfissional == 1);
+            }
+            else if (User.IsInRole("Gerente Nutricionista"))
+            {
+                query = query.Where(p => p.IdTipoProfissional == 2);
+            }
+
+            return View(await query.ToListAsync());
+        }
+
+        // ==========================================================
+        // DETALHES (DETAILS) - PERFIL DO PROFISSIONAL
+        // ==========================================================
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var tbProfissional = await _context.TbProfissional
+                //.Include(t => t.IdCidadeNavigation)
+                //.Include(t => t.IdContratoNavigation)
+                //    .ThenInclude(c => c.IdPlanoNavigation) // Puxa as informações do Plano
+                //.Include(t => t.IdTipoAcessoNavigation)
+                .FirstOrDefaultAsync(m => m.IdProfissional == id);
+
+            if (tbProfissional == null) return NotFound();
+
+            return View(tbProfissional);
+        }
+
+        // ==========================================================
+        // CRIAÇÃO (CREATE) - COMPLETAR CADASTRO
+        // ==========================================================
+        public IActionResult Create(string idUser)
+        {
+            // Salva o ID que veio do Identity
+            ViewBag.IdUserIdentity = idUser;
+
+            ViewData["IdEstado"] = new SelectList(_context.TbEstado, "IdEstado", "Nome");
+
+            // Filtro inteligente de Planos por Profissão
+            int idProfissao = User.IsInRole("Medico") ? 1 : 2;
+            var planos = _context.TbPlano.Where(p => p.IdTipoProfissional == idProfissao).ToList();
+            ViewData["IdPlano"] = new SelectList(planos, "IdPlano", "Nome");
+
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("IdProfissional,IdCidade,IdUser,Nome,Cpf,CrmCrn,Especialidade,Cep,Bairro,Logradouro,Numero,Telefone1,Telefone2,Salario")] TbProfissional tbProfissional, int? estadoSelecionado, int idPlanoSelecionado)
+        {
+            // Automação: Define a profissão automaticamente
+            tbProfissional.IdTipoProfissional = User.IsInRole("Medico") ? 1 : 2;
+
+            // Define o Tipo de Acesso
+            var tipoAcessoValido = _context.TbTipoAcesso.FirstOrDefault();
+            if (tipoAcessoValido != null) tbProfissional.IdTipoAcesso = tipoAcessoValido.IdTipoAcesso;
+            else throw new Exception("A tabela tbTipoAcesso está vazia no banco!");
+
+            // =====================================================================
+            // SOLUÇÃO DEFINITIVA PARA A CIDADE: Leitura bruta direto do HTML
+            // =====================================================================
+            var cidadeRaw = Request.Form["IdCidade"].ToString();
+            if (!string.IsNullOrEmpty(cidadeRaw) && int.TryParse(cidadeRaw, out int idCid))
+            {
+                tbProfissional.IdCidade = idCid; // Força o valor correto no objeto
+            }
+
+            // Remove as amarras de validação do ASP.NET para evitar falsos positivos
+            ModelState.Remove("IdCidade"); // Remove a validação original falha
+            ModelState.Remove("IdCidadeNavigation");
+            ModelState.Remove("Cidade");
+
+            // Nossas outras remoções de segurança
+            ModelState.Remove("IdContrato");
+            ModelState.Remove("IdContratoNavigation");
+            ModelState.Remove("IdTipoAcesso");
+            ModelState.Remove("IdTipoAcessoNavigation");
+            ModelState.Remove("IdTipoProfissionalNavigation");
+            ModelState.Remove("TbHoraPacienteProfissional");
+            ModelState.Remove("TbMedicoPaciente");
+            ModelState.Remove("TbPergunta");
+            ModelState.Remove("TbReceitaAlimentarPadrao");
+            ModelState.Remove("TbReceitaMedicaPadrao");
+
+            // Validação manual da cidade: só dá erro se estiver zerada mesmo
+            if (tbProfissional.IdCidade == null || tbProfissional.IdCidade <= 0)
+            {
+                ModelState.AddModelError("IdCidade", "Por favor, selecione uma Cidade válida.");
+            }
+            // =====================================================================
+
+            if (ModelState.IsValid)
+            {
+                var novoContrato = new TbContrato
+                {
+                    IdPlano = idPlanoSelecionado > 0 ? idPlanoSelecionado : (_context.TbPlano.FirstOrDefault(p => p.IdTipoProfissional == tbProfissional.IdTipoProfissional)?.IdPlano ?? 1),
+                    DataInicio = DateTime.Now,
+                    DataFim = DateTime.Now.AddYears(1)
+                };
+
+                _context.TbContrato.Add(novoContrato);
+                await _context.SaveChangesAsync();
+
+                tbProfissional.IdContrato = novoContrato.IdContrato;
+                _context.Add(tbProfissional);
+                await _context.SaveChangesAsync();
+
+                TempData["Sucesso"] = "Cadastro realizado com sucesso! Seja bem-vindo(a) ao sistema.";
+                return RedirectToAction("Details", new { id = tbProfissional.IdProfissional });
+            }
+
+            // SE DER ERRO, RECARREGA A TELA
+            ViewBag.IdUserIdentity = tbProfissional.IdUser;
+            ViewData["IdEstado"] = new SelectList(_context.TbEstado, "IdEstado", "Nome", estadoSelecionado);
+            int idProf = User.IsInRole("Medico") ? 1 : 2;
+            ViewData["IdPlano"] = new SelectList(_context.TbPlano.Where(p => p.IdTipoProfissional == idProf), "IdPlano", "Nome", idPlanoSelecionado);
+
+            if (estadoSelecionado.HasValue)
+            {
+                var cidades = _context.TbCidade.Where(c => c.IdEstado == estadoSelecionado.Value).ToList();
+                ViewData["IdCidade"] = new SelectList(cidades, "IdCidade", "Nome", tbProfissional.IdCidade);
+            }
+
+            return View(tbProfissional);
+        }
+
+        // ==========================================================
+        // EDIÇÃO (EDIT)
+        // ==========================================================
+        public async Task<IActionResult> Edit(int? id)
+        {
+            if (id == null) return NotFound();
+
+            // Inclui a navegação da Cidade para descobrirmos o Estado
+            var tbProfissional = await _context.TbProfissional
+                .Include(p => p.IdCidadeNavigation)
+                .FirstOrDefaultAsync(p => p.IdProfissional == id);
+
+            if (tbProfissional == null) return NotFound();
+
+            // Lógica para descobrir o Estado e popular as listas corretamente
+            int idEstadoSalvo = tbProfissional.IdCidadeNavigation?.IdEstado ?? 0;
+
+            ViewData["IdEstado"] = new SelectList(_context.TbEstado, "IdEstado", "Nome", idEstadoSalvo);
+
+            var cidadesDoEstado = _context.TbCidade.Where(c => c.IdEstado == idEstadoSalvo).ToList();
+            ViewData["IdCidade"] = new SelectList(cidadesDoEstado, "IdCidade", "Nome", tbProfissional.IdCidade);
+
+            ViewData["IdTipoAcesso"] = new SelectList(_context.TbTipoAcesso, "IdTipoAcesso", "Nome", tbProfissional.IdTipoAcesso);
+
+            return View(tbProfissional);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, [Bind("IdProfissional,IdTipoProfissional,IdContrato,IdTipoAcesso,IdCidade,IdUser,Nome,Cpf,CrmCrn,Especialidade,Cep,Bairro,Logradouro,Numero,Telefone1,Telefone2,Salario")] TbProfissional tbProfissional, int? estadoSelecionado)
+        {
+            if (id != tbProfissional.IdProfissional) return NotFound();
+
+            // =====================================================================
+            // SOLUÇÃO DEFINITIVA PARA A EDIÇÃO DA CIDADE
+            // =====================================================================
+            var cidadeRaw = Request.Form["IdCidade"].ToString();
+            if (!string.IsNullOrEmpty(cidadeRaw) && int.TryParse(cidadeRaw, out int idCid))
+            {
+                tbProfissional.IdCidade = idCid;
+            }
+
+            ModelState.Remove("IdCidade");
+            ModelState.Remove("IdCidadeNavigation");
+            ModelState.Remove("Cidade");
+            // =====================================================================
+
+            ModelState.Remove("IdContratoNavigation");
+            ModelState.Remove("IdTipoAcessoNavigation");
+            ModelState.Remove("IdTipoProfissionalNavigation");
+            ModelState.Remove("TbHoraPacienteProfissional");
+            ModelState.Remove("TbMedicoPaciente");
+            ModelState.Remove("TbPergunta");
+            ModelState.Remove("TbReceitaAlimentarPadrao");
+            ModelState.Remove("TbReceitaMedicaPadrao");
+
+            if (tbProfissional.IdCidade == null || tbProfissional.IdCidade <= 0)
+            {
+                ModelState.AddModelError("IdCidade", "Por favor, selecione uma Cidade válida.");
+            }
+
+            if (ModelState.IsValid)
+            {
+                bool isGerente = User.IsInRole("Gerente Geral") || User.IsInRole("Gerente Medico") || User.IsInRole("Gerente Nutricionista");
+
+                try
+                {
+                    if (!isGerente)
+                    {
+                        var profDB = await _context.TbProfissional.AsNoTracking().FirstOrDefaultAsync(p => p.IdProfissional == id);
+                        if (profDB != null) tbProfissional.Cpf = profDB.Cpf;
+                    }
+
+                    _context.Update(tbProfissional);
+                    await _context.SaveChangesAsync();
+
+                    TempData["Sucesso"] = "Dados atualizados com sucesso!";
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!TbProfissionalExists(tbProfissional.IdProfissional)) return NotFound();
+                    else throw;
+                }
+                return isGerente ? RedirectToAction(nameof(Index)) : RedirectToAction("Details", new { id = tbProfissional.IdProfissional });
+            }
+
+            // SE DER ERRO, RECARREGA A TELA
+            ViewData["IdEstado"] = new SelectList(_context.TbEstado, "IdEstado", "Nome", estadoSelecionado);
+            if (estadoSelecionado.HasValue)
+            {
+                var cidades = _context.TbCidade.Where(c => c.IdEstado == estadoSelecionado.Value).ToList();
+                ViewData["IdCidade"] = new SelectList(cidades, "IdCidade", "Nome", tbProfissional.IdCidade);
+            }
+
+            ViewData["IdTipoAcesso"] = new SelectList(_context.TbTipoAcesso, "IdTipoAcesso", "Nome", tbProfissional.IdTipoAcesso);
+            return View(tbProfissional);
+        }
+
+        // ==========================================================
+        // EXCLUSÃO (DELETE)
+        // ==========================================================
+        [Authorize(Roles = "Gerente Medico, Gerente Nutricionista, Gerente Geral")]
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var tbProfissional = await _context.TbProfissional
+                .Include(t => t.IdCidadeNavigation)
+                .Include(t => t.IdContratoNavigation)
+                .Include(t => t.IdTipoAcessoNavigation)
+                .FirstOrDefaultAsync(m => m.IdProfissional == id);
+
+            if (tbProfissional == null) return NotFound();
+
+            return View(tbProfissional);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Gerente Medico, Gerente Nutricionista, Gerente Geral")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var tbProfissional = await _context.TbProfissional.FindAsync(id);
+            if (tbProfissional != null)
+            {
+                // Deleção em cascata dos pacientes
+                var vinculos = await _context.TbMedicoPaciente.Where(mp => mp.IdProfissional == id).ToListAsync();
+                foreach (var vinculo in vinculos)
+                {
+                    var qtdMedicosDoPaciente = await _context.TbMedicoPaciente.CountAsync(mp => mp.IdPaciente == vinculo.IdPaciente);
+                    if (qtdMedicosDoPaciente == 1)
+                    {
+                        var paciente = await _context.TbPaciente.FindAsync(vinculo.IdPaciente);
+                        if (paciente != null) _context.TbPaciente.Remove(paciente);
+                    }
+                }
+                _context.TbProfissional.Remove(tbProfissional);
+                await _context.SaveChangesAsync();
+
+                TempData["Sucesso"] = "Profissional e vínculos excluídos com sucesso!";
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        private bool TbProfissionalExists(int id)
+        {
+            return _context.TbProfissional.Any(e => e.IdProfissional == id);
+        }
+
+        // ==========================================================
+        // ATALHO PARA A BARRA SUPERIOR (MEUS DADOS)
+        // ==========================================================
+        [Authorize(Roles = "Medico, Nutricionista")]
+        public async Task<IActionResult> EditarMeuPerfil()
+        {
+            // Pega o ID de Login (Identity) da pessoa que está logada agora
+            var idLoginAtual = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+            // Busca na tabela de profissionais qual deles possui esse ID de Login
+            var meuPerfil = await _context.TbProfissional.FirstOrDefaultAsync(p => p.IdUser == idLoginAtual);
+
+            if (meuPerfil == null)
+            {
+                // Se o perfil ainda não existir, manda para a tela de completar o cadastro
+                return RedirectToAction("Create", "TbProfissionais", new { idUser = idLoginAtual });
+            }
+
+            // Se achar, manda direto para a tela de Edição com o ID dele!
+            return RedirectToAction("Edit", "TbProfissionais", new { id = meuPerfil.IdProfissional });
+        }
+    }
+}

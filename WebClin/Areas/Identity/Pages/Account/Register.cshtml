@@ -1,0 +1,80 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Registro de Profissional";
+}
+
+<div class="wc-auth-wrap py-4 py-lg-5">
+    <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5">
+            <div class="wc-auth-card h-100 p-4 p-lg-5">
+                <h1 class="h3 mb-1">@ViewData["Title"]</h1>
+                <p class="text-muted mb-4">Crie uma conta para acessar a plataforma.</p>
+
+                <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Email" class="form-label">E-mail</label>
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="nome@exemplo.com" />
+                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Password" class="form-label">Senha</label>
+                        <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="Crie uma senha forte" />
+                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.ConfirmPassword" class="form-label">Confirmar senha</label>
+                        <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="Repita a senha" />
+                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Input.Role" class="form-label">Profissão</label>
+                        <select asp-for="Input.Role" class="form-select" aria-required="true">
+                            <option value="">Selecione a profissão...</option>
+                            <option value="Medico">Médico</option>
+                            <option value="Nutricionista">Nutricionista</option>
+                        </select>
+                        <span asp-validation-for="Input.Role" class="text-danger"></span>
+                    </div>
+
+                    <button id="registerSubmit" type="submit" class="w-100 btn btn-primary">Registrar</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="wc-hero h-100 p-4 p-lg-5">
+                <h2 class="h4 mb-3">Próximo passo</h2>
+                <p class="text-muted mb-4">
+                    Após criar a conta, você poderá completar seu cadastro profissional com dados pessoais, contato e endereço.
+                </p>
+
+                @{
+                    if ((Model.ExternalLogins?.Count ?? 0) > 0)
+                    {
+                        <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                            <p class="mb-2 fw-semibold">Registrar com outro serviço</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var provider in Model.ExternalLogins!)
+                                {
+                                    <button type="submit" class="btn btn-outline-primary" name="provider" value="@provider.Name" title="Registrar usando @provider.DisplayName">
+                                        @provider.DisplayName
+                                    </button>
+                                }
+                            </div>
+                        </form>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "Painel do Administrador";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+        <h3 class="mb-0">Administração</h3>
+        <div class="text-muted small">Painel do gerente</div>
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-house"></i> Início
+    </a>
+</div>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Sucesso"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card wc-card shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div>
+                        <div class="text-muted small">Equipe</div>
+                        <h5 class="card-title mb-1">Gerentes</h5>
+                        <p class="card-text text-muted mb-3">Listar, editar e cadastrar contas de gerentes.</p>
+                    </div>
+                    <div class="wc-icon bg-danger-subtle text-danger">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+                </div>
+                <a asp-action="ListarGerentes" class="btn btn-primary">Listar</a>
+                <a asp-action="CriarGerente" class="btn btn-outline-primary">Cadastrar</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card wc-card shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div>
+                        <div class="text-muted small">Cadastros</div>
+                        <h5 class="card-title mb-1">Profissionais</h5>
+                        <p class="card-text text-muted mb-3">Visualize os profissionais cadastrados no sistema.</p>
+                    </div>
+                    <div class="wc-icon bg-secondary-subtle text-secondary">
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+                </div>
+                <a asp-controller="TbProfissionais" asp-action="Index" class="btn btn-outline-secondary">Acessar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-6">
+        <div class="card wc-card shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div>
+                        <div class="text-muted small">Cadastros</div>
+                        <h5 class="card-title mb-1">Pacientes</h5>
+                        <p class="card-text text-muted mb-3">Acesse a lista de pacientes e cadastre novos.</p>
+                    </div>
+                    <div class="wc-icon bg-primary-subtle text-primary">
+                        <i class="bi bi-people"></i>
+                    </div>
+                </div>
+                <a asp-controller="TbPacientes" asp-action="Index" class="btn btn-outline-primary">Acessar</a>
+                <a asp-controller="TbPacientes" asp-action="Create" class="btn btn-primary">Novo</a>
+            </div>
+        </div>
+    </div>
+</div>

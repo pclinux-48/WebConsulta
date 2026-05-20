@@ -1,0 +1,97 @@
+@model IReadOnlyList<WebClin.Data.AuditEvent>
+
+@{
+    ViewData["Title"] = "Auditoria";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div>
+        <h3 class="mb-0">Auditoria</h3>
+        <div class="text-muted small">Últimos 500 eventos registrados</div>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-12 col-md-2">
+                <label class="form-label">Ação</label>
+                <select class="form-select" name="acao">
+                    <option value="" selected="@(string.IsNullOrWhiteSpace((string?)ViewData["acao"]) ? "selected" : null)">Todas</option>
+                    <option value="CREATE" selected="@(((string?)ViewData["acao"]) == "CREATE" ? "selected" : null)">CREATE</option>
+                    <option value="EDIT" selected="@(((string?)ViewData["acao"]) == "EDIT" ? "selected" : null)">EDIT</option>
+                    <option value="DELETE" selected="@(((string?)ViewData["acao"]) == "DELETE" ? "selected" : null)">DELETE</option>
+                    <option value="LINK" selected="@(((string?)ViewData["acao"]) == "LINK" ? "selected" : null)">LINK</option>
+                    <option value="MIGRATE" selected="@(((string?)ViewData["acao"]) == "MIGRATE" ? "selected" : null)">MIGRATE</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label class="form-label">Entidade</label>
+                <input class="form-control" name="entidade" value="@((string?)ViewData["entidade"])" placeholder="Ex: TbPaciente" />
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label class="form-label">Usuário</label>
+                <input class="form-control" name="usuario" value="@((string?)ViewData["usuario"])" placeholder="Email/login" />
+            </div>
+
+            <div class="col-6 col-md-2">
+                <label class="form-label">Início</label>
+                <input type="date" class="form-control" name="inicio" value="@((string?)ViewData["inicio"])" />
+            </div>
+
+            <div class="col-6 col-md-2">
+                <label class="form-label">Fim</label>
+                <input type="date" class="form-control" name="fim" value="@((string?)ViewData["fim"])" />
+            </div>
+
+            <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                <a class="btn btn-outline-secondary" asp-controller="Auditoria" asp-action="Index">Limpar</a>
+                <button class="btn btn-primary" type="submit">Filtrar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="white-space:nowrap;">Data (UTC)</th>
+                    <th>Ação</th>
+                    <th>Entidade</th>
+                    <th>Id</th>
+                    <th>Usuário</th>
+                    <th>IP</th>
+                    <th>Detalhes</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">Nenhum evento encontrado.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td style="white-space:nowrap;">@item.DataUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                            <td><span class="badge text-bg-secondary">@item.Acao</span></td>
+                            <td>@item.Entidade</td>
+                            <td>@item.EntidadeId</td>
+                            <td>@(item.UserName ?? item.UserId)</td>
+                            <td>@item.Ip</td>
+                            <td class="text-muted small" style="max-width:520px; white-space:normal;">@item.Detalhes</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
