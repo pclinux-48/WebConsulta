@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using WebClin.ViewModels;
-
+//Paulo Cesar Pereira
 namespace WebClin.Controllers
 {
     // Restringe o acesso de todo este Controller APENAS ao Gerente Geral

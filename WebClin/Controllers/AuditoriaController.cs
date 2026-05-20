@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebClin.Data;
-
+//Paulo Cesar Pereira
 namespace WebClin.Controllers;
 
 [Authorize(Roles = "Gerente Medico, Gerente Nutricionista, Gerente Geral")]

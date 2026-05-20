@@ -3,7 +3,7 @@
 using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
-
+//Paulo Cesar Pereira
 namespace WebClin.Models;
 
 public partial class db_IFContext : DbContext

@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using WebClin.Models;
 using WebClin.Services;
-
+//Paulo Cesar Pereira
 namespace WebClin.Controllers
 {
     [Authorize] // Exige que o usuário esteja logado para acessar qualquer coisa aqui

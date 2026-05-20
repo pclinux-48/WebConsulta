@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
-
+//Paulo Cesar Pereira
 namespace WebClin.Models;
 
 [Index("RoleId", Name = "IX_AspNetRoleClaims_RoleId")]

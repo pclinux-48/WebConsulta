@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using WebClin.Models;
-
+//Paulo Cesar Pereira
 namespace WebClin.Controllers
 {
     public class TbMedicoPacientesController : Controller

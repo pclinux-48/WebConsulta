@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using WebClin.Models;
-
+//Paulo Cesar Pereira
 namespace WebClin.Controllers
 {
     public class TbPlanosController : Controller
